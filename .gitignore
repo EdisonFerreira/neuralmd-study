@@ -1,0 +1,9 @@
+# model weights (about 9 MB each) and temporary files
+*.pth
+__pycache__/
+*.bak
+*.bak0
+*.bak2
+.DS_Store
+.!*
+.ipynb_checkpoints/
