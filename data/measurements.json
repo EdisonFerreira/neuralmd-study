@@ -1,0 +1,43 @@
+{
+  "_nota": "Valores medidos en este trabajo (complejo 3SNC, MISATO_100, semilla 42, CPU Intel). make_figures.py usa los logs/trayectorias de results/ cuando existen y este archivo como respaldo.",
+  "setup": {
+    "complex": "3SNC", "ligand_atoms": 39, "train_frames": "0-79", "rollout_frames": "80-99",
+    "epoch_seconds_cpu": 85, "seed": 42, "step_size": 0.01, "optimizer": "Adam", "lr": 0.0001
+  },
+  "frozen_ligand": {"MAE": 3.11697, "RMSE": 2.06305, "Matching": 0.64298, "Stability": 74.00395},
+  "references_rmse": {"quieto": 2.0631, "vel_const_1_paso": 12.89, "vel_const_5_pasos": 3.806, "vel_amortiguada": 2.827},
+  "two_epochs": {
+    "euler":  {"RMSE": 2.030697, "MAE": 3.059295, "Matching": 0.641977, "Stability": 74.260355},
+    "taylor1": {"RMSE": 2.029},
+    "taylor2": {"RMSE": 2.032}
+  },
+  "long_25_epochs": {
+    "euler":   {"best_RMSE": 1.860907, "best_MAE": 2.810431, "best_Matching": 1.017057, "best_Stability": 61.959238,
+                "best_Ligand_collision": 4.036818, "best_Binding_collision": 0.002238,
+                "last_RMSE": 2.001, "last_Matching": 1.27616, "last_Stability": 56.71926},
+    "taylor1": {"best_RMSE": 1.855920, "best_MAE": 2.796297, "best_Matching": 0.920435, "best_Stability": 51.301775,
+                "best_Ligand_collision": 4.391847, "best_Binding_collision": 0.003217,
+                "last_Matching": 0.83326, "last_Stability": 61.47929},
+    "taylor2": {"best_RMSE": 1.878596, "best_MAE": 2.829203, "best_Matching": 0.761472, "best_Stability": 65.259698,
+                "best_Ligand_collision": 4.095989, "best_Binding_collision": 0.000769,
+                "last_Matching": 0.91757, "last_Stability": 55.68705}
+  },
+  "gradient_norms": {
+    "euler_w1": {"velocity_model": 1.751e-4, "ligand_model": 5.499e-14, "protein_model": 5.298e-13, "complex_model": 1.085e-11, "evals": 2},
+    "euler_w2": {"velocity_model": 2.660e-4, "ligand_model": 3.308e-8,  "protein_model": 2.135e-7,  "complex_model": 2.162e-6,  "evals": 3},
+    "rk4_w1":   {"velocity_model": 1.751e-4, "ligand_model": 1.306e-8,  "protein_model": 8.316e-8,  "complex_model": 2.642e-6,  "evals": 8}
+  },
+  "evaluations_per_frame_euler": [1,1,1,1,1,2,1,1,1,1,1,2,1,1,1,1,1,2,1,1],
+  "time_grid": {"train_steps_actual": 102, "train_steps_exact": 78, "rollout_steps_actual": 23, "rollout_steps_exact": 20},
+  "protein_cache": {"rollout_seconds_without": 8.68, "rollout_seconds_with": 5.71, "speedup": 1.52,
+                    "protein_model_calls_without": 23, "protein_model_calls_with": 1, "max_trajectory_difference_A": 0.0},
+  "per_frame_error_known": {
+    "_nota": "RMSD medio por fotograma (A) en los fotogramas 80, 85, 90, 95, 99",
+    "frames": [80, 85, 90, 95, 99],
+    "quieto":  [1.31, 1.37, 1.89, 3.88, 3.48],
+    "entrenado_euler_2ep": [1.24, 1.33, 1.81, 3.85, 3.48],
+    "vel_amortiguada": [1.50, 1.97, 2.90, 4.76, 4.42]
+  },
+  "paper_reported": {"_nota": "Cifras del artículo original (Liu et al., Nat. Commun. 17, 1049, 2026); no medidas aquí",
+                     "reconstruction_error_reduction": "hasta 15x", "validity_gain": "70%", "speedup_vs_gromacs": ">= 1e3 x"}
+}
